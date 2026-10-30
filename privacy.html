@@ -31,63 +31,44 @@
 </style>
 </head>
 <body>
+<h1>Privacy Policy &mdash; review draft</h1>
+<p class="meta">No Name Below &middot; ElseGate &middot; Updated 30 October 2026</p>
+<p><strong>Unpublished draft.</strong> This revision describes the reviewed account-enabled code and current launch direction. The game is self-published personally by its developer, residing in Kazakhstan. ElseGate is a brand, not a separate legal entity. The legal publisher identity, actual enabled shipping services, hosting and retention details below still need confirmation before publication. This draft does not assert that every supported code path is deployed.</p>
 
-<h1>Privacy Policy</h1>
-<p class="meta">For the game <strong>No Name Below</strong>, published by <strong>ElseGate</strong>.<br>
-Last updated: 12 June 2026</p>
+<h2>1. Who handles your information</h2>
+<p>The individual developer using the ElseGate brand is responsible for the processing described here. Contact: <a href="mailto:nonamebelow.game@gmail.com">nonamebelow.game@gmail.com</a>. Controller legal name and any required public service address or applicable representative details: <strong>TO BE CONFIRMED BEFORE PUBLICATION</strong>.</p>
 
-<p>This Privacy Policy explains what information the game <strong>No Name Below</strong> ("the Game", "we", "us") handles, and your choices about it. We have designed the Game to collect as little data as possible. Please read it carefully. If you do not agree with this policy, please do not use the Game.</p>
+<h2>2. Local game data and online accounts</h2>
+<p>Game progress, inventory, settings, local purchase records, your selected age range and agreement choice are stored on your device. Current age-range and agreement choices remain local. Account and purchase features also use server-held data as explained below; not all game-related data is local only. Local data remains until removed through the game or your device's app-data controls. Operating-system backups and transfers can have separate behavior. Preserve backups you need before deleting data.</p>
+<p>If you create or sign in to an account, Supabase provides authentication, including email/password sign-in, verification and recovery. Email, account identity, authentication credentials and session information are processed to provide those functions. Passwords are submitted to authentication; never send them to support. Where supported, a sign-in provider supplies the identity information authorized for that flow. If available and selected, Remember Me stores session credentials using protected device storage. Signing out is not account deletion.</p>
+<p>Account-enabled services process account and store-account associations, purchase benefits, currency balances and delivery/recovery records. Selected profile, hero, inventory, talent and currency state may be transmitted to validate an operation, reconcile account-linked orb storage or recover an accepted purchase. This is selected account/operation state, not a promise that every local save is backed up online. Independently maintained recovery archives may preserve related server records. The game does not request your birth date, identity document, contacts, photos or precise location for these features.</p>
 
-<h2>1. Who we are</h2>
-<p>The Game is published by <strong>ElseGate</strong>, an independent game developer. You can reach us at any time at <a href="mailto:nonamebelow.game@gmail.com">nonamebelow.game@gmail.com</a> for any privacy question or request.</p>
+<h2>3. Optional gameplay analytics</h2>
+<p>The ordinary public-release configuration currently disables the optional GameAnalytics path, including for players who opted in previously. Designated test builds may offer it. These analytics settings do not disable account and purchase processing. The reviewed analytics path uses no advertising identifier, and the reviewed configuration has no enabled third-party advertising SDK.</p>
+<p>Where analytics is available, it is off by default, requires a separate choice, and is offered only to players who select age 18 or older. It sends GameAnalytics a persistent random installation identifier, session information, device/OS/platform and app-version information, bounded gameplay events, selected handled-error codes, and limited shop/purchase outcome signals. The receiving service sees connection metadata including IP and may derive a country. This is pseudonymous information, not fully anonymous information. The mapped analytics events do not include passwords, payment-card details or original purchase receipts. See <a href="https://www.gameanalytics.com/trust">GameAnalytics' privacy and processing information</a>.</p>
+<p>Switching analytics off in Settings stops new analytics requests and attempts to cancel transport and remove the local analytics identifier, unsent events and local event logs. Cleanup may be incomplete if local storage operations fail. Switching off or uninstalling does not erase events previously received by GameAnalytics. Because withdrawal removes the local identifier, the process for locating historical events must be confirmed before an analytics-enabled release.</p>
+<p>Local replay queues are size-bounded and events are eligible for replay for up to seven days. Pruning occurs during later queue processing, not automatically while the app is closed. This is not GameAnalytics' server retention period, nor a retention rule for purchase archives. Enabling public analytics requires qualified service arrangements, updated disclosures and a renewed choice.</p>
 
-<h2>2. Data stored on your device</h2>
-<p>Your game progress — including your characters, inventory, settings, and purchases — is saved <strong>locally on your own device</strong>. We do not have access to this save data, and it is not uploaded to us. If you uninstall the Game, this local data is removed by your device.</p>
+<h2>4. Purchases and service providers</h2>
+<p>Available purchase methods depend on your platform and enabled storefront. Where Google Play or Apple purchases are offered, the store processes payment details under its own terms. Our backend receives and verifies purchase tokens or receipts, transaction/product identifiers, account associations, delivery status and refund/revocation information. This supports delivery, recovery and protection against duplicate grants. Some original provider receipts are retained in encrypted custody and recovery archives. The game does not ask for payment-card details. Purchase records are more than a boolean purchase confirmation.</p>
+<p>Closing new checkout does not necessarily stop verification or recovery of already accepted purchases. Google Play and Apple may independently process installation, store-account, payment and diagnostic information under <a href="https://policies.google.com/privacy">Google's privacy notice</a> and <a href="https://www.apple.com/legal/privacy/">Apple's privacy notice</a>. Supabase provides the configured authentication/backend services; see <a href="https://supabase.com/privacy">Supabase's privacy information</a>. The actual hosting regions, subprocessors, email/sign-in services and contractual arrangements must be confirmed for the shipping service.</p>
+<p><strong>Draft configuration check:</strong> a separately gated Robokassa hosted-checkout candidate exists in source. Confirm whether it will be included, its actual recipients and applicable provider notice before describing that method as available. This draft does not claim external checkout is active.</p>
 
-<h2>3. Optional analytics <span class="pill">off by default</span></h2>
-<p>To understand how the Game is played and to improve it, the Game can collect <strong>anonymous gameplay analytics</strong> through a third-party service called <strong>GameAnalytics</strong>. This is strictly optional:</p>
-<ul>
-  <li>Analytics are <strong>OFF by default</strong>. Nothing is collected unless you explicitly opt in on the first-launch screen.</li>
-  <li>You can <strong>turn analytics on or off at any time</strong> in the Game's Settings. Withdrawing is as easy as granting.</li>
-</ul>
-<p>When (and only when) you have opted in, the following anonymous information may be collected:</p>
-<ul>
-  <li>A randomly generated, anonymous identifier (not linked to your name, email, phone number, or any account);</li>
-  <li>Basic device information: device model, operating system version, and platform;</li>
-  <li>Approximate region (country level), derived from your IP address — your full IP address is not stored by us;</li>
-  <li>Anonymous gameplay events: for example, which dungeon tier you reached, session length, and in-game progression milestones.</li>
-</ul>
-<p>We do <strong>not</strong> collect your name, email address, contacts, photos, precise location, or any other personally identifying information through analytics. The data is used only in aggregate to improve game balance and design. GameAnalytics processes this data on our behalf as a data processor; see the <a href="https://gameanalytics.com/privacy" rel="noopener" target="_blank">GameAnalytics Privacy Policy</a>.</p>
+<h2>5. Age</h2>
+<p>The intended minimum audience is 16; store ratings may be higher. Current agreement controls do not admit players who select under 16, and players who select 16&ndash;17 cannot enable analytics. Age range is self-declared and stays on the device; it is not identity verification. Parents or guardians may contact us about a child's information.</p>
 
-<h2>4. Purchases</h2>
-<p>The Game offers optional in-app purchases. All payments are processed by <strong>Google Play Billing</strong>. We never receive or store your credit-card number or other payment details — these are handled entirely by Google. We receive only a confirmation that a purchase was completed, so we can unlock the corresponding content. Please see <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google's Privacy Policy</a> for how Google handles payment data.</p>
+<h2>6. Purposes, support, retention and international processing</h2>
+<p>Account and purchase information provides requested access, verifies and delivers purchases, reconciles benefits and recovers accepted transactions. Limited security and transaction records also help prevent duplicate grants, investigate misuse and address disputes. If you contact support, we receive your email, message and attachments to answer your request. Do not send passwords, payment-card details or identity documents.</p>
+<p>Optional analytics relies on consent. Where applicable, account/service processing relies on performance of the requested service, necessary security/dispute handling on a documented legitimate interest, and legally required records on an identified legal obligation. Finalize the applicable purposes and lawful bases for the actual publisher and launch territories before publication.</p>
+<p>Uninstalling or signing out does not remove server-held records. Transaction archives preserve financial integrity; retention and account-link handling must distinguish data that can be erased from records kept for a documented legal, security or dispute purpose. Do not promise immediate deletion of every archive or invent a universal retention period.</p>
+<p><strong>Publication dependencies:</strong> confirm periods or justified retention criteria for account/auth, receipt/transaction/recovery archives, support and historical analytics data; the actual recipients and hosting/backup countries; and applicable transfer safeguards. A consent checkbox alone does not establish transfer compliance. These confirmations must replace draft instructions before publication.</p>
 
-<h2>5. We do not show ads</h2>
-<p>The current version of the Game does not contain third-party advertising. If this changes in a future version, this Privacy Policy will be updated and you will be informed before any advertising data is collected.</p>
+<h2>7. Your choices and rights</h2>
+<p>You can change available analytics preferences in Settings and contact <a href="mailto:nonamebelow.game@gmail.com">nonamebelow.game@gmail.com</a> to request access, correction, deletion, restriction, objection or portability where applicable. We may need proportionate information to locate the records. You may complain to your relevant data-protection authority. Withdrawal does not affect the lawfulness of prior processing. Applicable statutory rights and response periods apply.</p>
+<p>Clearing local data, uninstalling or signing out does not delete a server account, historical analytics or transaction archives. If a retention exception applies, explain the affected data, purpose and retention criteria, and restrict use where appropriate.</p>
+<p><strong>Not ready for publication:</strong> verify the real account-deletion and associated-data procedure, in-app initiation and external request resource where required, identity verification, retention exceptions and response handling. A contact email alone does not demonstrate that these facilities exist. Do not promise an automated deletion/export feature that has not been implemented and verified.</p>
 
-<h2>6. Children</h2>
-<p>The Game is intended for players aged <strong>13 and older</strong>. We do not knowingly collect personal information from children under 13. If you believe a child has provided us information, contact us and we will address it.</p>
-
-<h2>7. Your rights</h2>
-<p>Because the optional analytics are anonymous and your save data lives only on your device, there is very little personal data for us to hold. Nonetheless, you may:</p>
-<ul>
-  <li>Disable analytics at any time in Settings (immediate effect);</li>
-  <li>Delete all local game data by uninstalling the Game;</li>
-  <li>Contact us at <a href="mailto:nonamebelow.game@gmail.com">nonamebelow.game@gmail.com</a> with any question, or to request information or deletion to the extent any data relating to you exists.</li>
-</ul>
-<p>Depending on where you live (for example, under the EU GDPR or the California CCPA), you may have additional rights to access, correct, or delete personal data. We will honor valid requests.</p>
-
-<h2>8. Third-party services we use</h2>
-<ul>
-  <li><strong>Google Play</strong> — store distribution and payment processing (<a href="https://policies.google.com/privacy" rel="noopener" target="_blank">privacy policy</a>).</li>
-  <li><strong>GameAnalytics</strong> — optional, opt-in anonymous gameplay analytics (<a href="https://gameanalytics.com/privacy" rel="noopener" target="_blank">privacy policy</a>).</li>
-</ul>
-
-<h2>9. Changes to this policy</h2>
-<p>We may update this Privacy Policy from time to time. Material changes will be reflected by a new "Last updated" date, and where appropriate you will be re-prompted to review the policy inside the Game.</p>
-
-<h2>10. Contact</h2>
-<p>For any question about this Privacy Policy or your data, contact <strong>ElseGate</strong> at <a href="mailto:nonamebelow.game@gmail.com">nonamebelow.game@gmail.com</a>.</p>
-
+<h2>8. External links and changes</h2>
+<p>Opening policy, terms or support links uses your browser or email app, which have their own privacy practices. Material changes will be explained before affected processing begins. Policy and terms links remain available in Settings.</p>
 </body>
 </html>
