@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://bytxwifkdqchoaxqqhiz.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-MuyWX87rIAOHnEjGwzkNUBGg2BhBXMiclqQoeMnVIkM='">
+  <title>Delete your No Name Below account</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.6; }
+    body { max-width: 44rem; margin: auto; padding: 2rem 1.25rem; }
+    h1 { line-height: 1.2; }
+    label, input { display: block; }
+    input, button { box-sizing: border-box; min-height: 48px; max-width: 100%; font: inherit; padding: .65rem .8rem; }
+    input { width: 100%; margin: .4rem 0 1rem; }
+    button { cursor: pointer; }
+    button:disabled { cursor: wait; }
+    :focus-visible { outline: 3px solid #7b72e0; outline-offset: 3px; }
+    #status { min-height: 3em; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Delete your No Name Below account</h1>
+  <p>Account deletion removes your sign-in account, active sessions, online stash and transient recovery cache. It normally completes during this request. If the service cannot confirm completion, it will ask you to try again.</p>
+  <p>Device saves can remain on devices you used. Payment and recovery archives remain separate and can include account identifiers established before a purchase. They support reconciliation, recovery and protection against duplicate claims. Existing backups and service logs are not erased by this action. See our privacy policy for the retained categories and purposes.</p>
+  <p><a href="privacy.html">Privacy policy</a></p>
+  <form id="verify">
+    <p>Enter the email address on your existing No Name Below account. Open the verification link on this browser.</p>
+    <label for="email">Account email</label>
+    <input id="email" type="email" autocomplete="email" maxlength="254" required>
+    <button>Send verification link</button>
+  </form>
+  <form id="confirm" hidden>
+    <p>Confirm that you want to delete the account you just verified. This cannot be undone.</p>
+    <button>Delete account permanently</button>
+  </form>
+  <p id="status" role="status"></p>
+  <p id="apple" hidden>If you used Sign in with Apple, <a href="https://support.apple.com/102571">remove No Name Below from your Apple Account settings</a> to revoke Apple's access separately.</p>
+</main>
+<script>
+  "use strict";
+  const endpoint = "https://bytxwifkdqchoaxqqhiz.supabase.co/functions/v1/account-deletion";
+  const storageKey = "nnb-account-deletion-verifier";
+  const verify = document.getElementById("verify");
+  const confirm = document.getElementById("confirm");
+  const status = document.getElementById("status");
+  const redirect = new URL(location.href);
+  const code = redirect.searchParams.get("code");
+  redirect.search = "";
+  redirect.hash = "";
+  history.replaceState(null, "", redirect);
+  let accessToken = "";
+
+  async function authSettings() {
+    const response = await fetch(endpoint, { cache: "no-store", redirect: "error" });
+    if (!response.ok) throw new Error("Configuration unavailable");
+    return response.json();
+  }
+
+  function base64url(bytes) {
+    return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+  }
+
+  verify.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = verify.querySelector("button");
+    button.disabled = true;
+    try {
+      const settings = await authSettings();
+      const verifier = base64url(crypto.getRandomValues(new Uint8Array(32)));
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+      localStorage.setItem(storageKey, verifier);
+      const response = await fetch(settings.auth_url + "/auth/v1/otp?redirect_to=" + encodeURIComponent(redirect.href), {
+        method: "POST",
+        redirect: "error",
+        headers: { apikey: settings.publishable_key, "Content-Type": "application/json" },
+        body: JSON.stringify({ email: document.getElementById("email").value.trim(), create_user: false,
+          code_challenge: base64url(new Uint8Array(digest)), code_challenge_method: "s256" })
+      });
+      if (response.status === 429 || response.status >= 500) throw new Error("Verification unavailable");
+      status.textContent = "If the address belongs to an account, check your inbox for a verification link.";
+    } catch {
+      status.textContent = "The verification service is unavailable. Try again shortly.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  confirm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = confirm.querySelector("button");
+    button.disabled = true;
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        redirect: "error",
+        headers: { Authorization: "Bearer " + accessToken, "Content-Type": "application/json" },
+        body: JSON.stringify({ confirm: true })
+      });
+      const result = await response.json();
+      if (response.ok && result.status === "deleted") {
+        accessToken = "";
+        confirm.hidden = true;
+        status.textContent = "Your No Name Below account has been deleted.";
+        document.getElementById("apple").hidden = result.apple_revoke !== "manual_required";
+      } else if (response.status === 401) {
+        accessToken = "";
+        confirm.hidden = true;
+        verify.hidden = false;
+        status.textContent = "Verify your account again before deleting it.";
+      } else {
+        status.textContent = "Deletion could not be confirmed. Try again shortly.";
+      }
+    } catch {
+      status.textContent = "Deletion could not be confirmed. Try again shortly.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  if (code) {
+    verify.hidden = true;
+    status.textContent = "Verifying your account…";
+    (async () => {
+      try {
+        const verifier = localStorage.getItem(storageKey);
+        localStorage.removeItem(storageKey);
+        if (!verifier) throw new Error("Verification was started in another browser");
+        const settings = await authSettings();
+        const response = await fetch(settings.auth_url + "/auth/v1/token?grant_type=pkce", {
+          method: "POST",
+          redirect: "error",
+          headers: { apikey: settings.publishable_key, "Content-Type": "application/json" },
+          body: JSON.stringify({ auth_code: code, code_verifier: verifier })
+        });
+        const session = await response.json();
+        if (!response.ok || typeof session.access_token !== "string") throw new Error("Verification failed");
+        accessToken = session.access_token;
+        confirm.hidden = false;
+        status.textContent = "Your account is verified.";
+      } catch {
+        verify.hidden = false;
+        status.textContent = "This link could not verify your account. Request a new link in this browser.";
+      }
+    })();
+  }
+</script>
+</body>
+</html>
